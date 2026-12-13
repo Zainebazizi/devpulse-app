@@ -26,16 +26,16 @@ const [expandedError,setExpandedError]=useState(null);
             <p className={`text-xs ${isDark ? 'text-gray-500' : 'text-gray-400'}`}>No errors recorded yet.</p>
           ) : (
             filteredBugs.map((bug) => {
-              const isExpanded = expandedError === bug._id;
+              const isExpanded = expandedError === bug.id;
               const bugRating = bug.rating || 5;
 
               return (
-                <div key={bug._id} className={`border rounded-2xl p-4 transition-all ${
+                <div key={bug.id} className={`border rounded-2xl p-4 transition-all ${
                   isDark ? 'bg-[#121215] border-white/5' : 'bg-white border-gray-200 shadow-sm'
                 }`}>
                   <div 
                     className="flex justify-between items-start cursor-pointer" 
-                    onClick={() => setExpandedError(isExpanded ? null : bug._id)}
+                    onClick={() => setExpandedError(isExpanded ? null : bug.id)}
                   >
                     <div className="space-y-1">
                       <h3 className="text-xs font-semibold">{bug.title}</h3>
@@ -58,7 +58,7 @@ const [expandedError,setExpandedError]=useState(null);
                      <button
     onClick={(e) => {
       e.stopPropagation();
-      onDelete(bug._id);
+      onDelete(bug.id);
     }}
     className="bg-red-500 hover:bg-red-600 active:bg-red-700 text-white text-xs font-medium px-2.5 py-1 rounded transition-colors"
   >
@@ -74,7 +74,7 @@ const [expandedError,setExpandedError]=useState(null);
                         <div className={`p-3 rounded-xl text-xs font-mono border ${
                           isDark ? 'bg-[#1A1A1E] text-rose-400 border-white/5' : 'bg-rose-50 text-rose-700 border-rose-100'
                         }`}>
-                          {bug.originalError || bug.description?.split('|')[0] || 'No raw error message.'}
+                          {bug.originalerror || bug.description?.split('|')[0] || 'No raw error message.'}
                         </div>
                       </div>
 

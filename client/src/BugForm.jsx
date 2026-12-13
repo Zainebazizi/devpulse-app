@@ -36,7 +36,7 @@ export default function BugForm({
         >
           {sessions.length > 0 ? (
             sessions.map((s) => (
-              <option key={s._id} value={s.title}>{s.title}</option>
+              <option key={s.id} value={s.title}>{s.title}</option>
             ))
           ) : (
             <option value="devpulse">devpulse</option>
